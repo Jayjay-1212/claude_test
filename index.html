@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>테트리스 게임</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>테트리스</h1>
+        <div class="game-info">
+            <div class="info-item">
+                <span class="label">점수:</span>
+                <span id="score">0</span>
+            </div>
+            <div class="info-item">
+                <span class="label">레벨:</span>
+                <span id="level">1</span>
+            </div>
+            <div class="info-item">
+                <span class="label">라인:</span>
+                <span id="lines">0</span>
+            </div>
+        </div>
+        <canvas id="tetris" width="240" height="400"></canvas>
+        <div class="next-piece">
+            <h3>다음 블록</h3>
+            <canvas id="next" width="80" height="80"></canvas>
+        </div>
+        <div class="controls">
+            <h3>조작법</h3>
+            <p>← → : 좌우 이동</p>
+            <p>↓ : 빠르게 내리기</p>
+            <p>↑ : 회전</p>
+            <p>SPACE : 즉시 내리기</p>
+            <p>P : 일시정지</p>
+        </div>
+        <button id="startBtn">게임 시작</button>
+        <button id="resetBtn">다시 시작</button>
+    </div>
+    <script src="tetris.js"></script>
+</body>
+</html>
