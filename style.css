@@ -133,3 +133,119 @@ button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+/* Mobile Controls */
+.mobile-controls {
+    display: none;
+    margin: 20px 0;
+    padding: 15px;
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+.mobile-controls h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.touch-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.touch-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.touch-btn {
+    width: 80px;
+    height: 60px;
+    font-size: 1.2em;
+    border-radius: 10px;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.touch-btn.wide-btn {
+    width: 200px;
+}
+
+.game-buttons {
+    margin-top: 20px;
+}
+
+/* Ghost piece effect */
+.ghost {
+    opacity: 0.3;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .game-container {
+        padding: 15px;
+        max-width: 100%;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    .desktop-controls {
+        display: none;
+    }
+
+    .mobile-controls {
+        display: block;
+    }
+
+    #tetris {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+    }
+
+    .game-info {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .info-item span:last-child {
+        font-size: 1.2em;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+}
+
+/* Pause overlay */
+.pause-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 2em;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.canvas-container {
+    position: relative;
+    display: inline-block;
+}

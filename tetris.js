@@ -236,6 +236,25 @@ function drawNextPiece() {
     }
 }
 
+function drawGhostPiece() {
+    if (!currentPiece) return;
+
+    let ghostY = currentPiece.y;
+    while (!collide(currentPiece, 0, ghostY - currentPiece.y + 1)) {
+        ghostY++;
+    }
+
+    ctx.globalAlpha = 0.3;
+    currentPiece.shape.forEach((row, y) => {
+        row.forEach((value, x) => {
+            if (value) {
+                drawBlock(ctx, currentPiece.x + x, ghostY + y, COLORS[currentPiece.type]);
+            }
+        });
+    });
+    ctx.globalAlpha = 1.0;
+}
+
 function update(time = 0) {
     if (isPaused || gameOver) return;
 
@@ -250,6 +269,7 @@ function update(time = 0) {
 
     drawBoard();
     if (currentPiece) {
+        drawGhostPiece();
         drawPiece(currentPiece);
     }
 
@@ -347,11 +367,131 @@ document.addEventListener('keydown', (e) => {
     }
 
     drawBoard();
+    drawGhostPiece();
     drawPiece(currentPiece);
 });
 
 document.getElementById('startBtn').addEventListener('click', startGame);
 document.getElementById('resetBtn').addEventListener('click', resetGame);
+document.getElementById('pauseBtn').addEventListener('click', togglePause);
+
+// Mobile touch controls
+document.getElementById('leftBtn').addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    moveLeft();
+    drawBoard();
+    if (currentPiece) {
+        drawGhostPiece();
+        drawPiece(currentPiece);
+    }
+});
+
+document.getElementById('rightBtn').addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    moveRight();
+    drawBoard();
+    if (currentPiece) {
+        drawGhostPiece();
+        drawPiece(currentPiece);
+    }
+});
+
+document.getElementById('downBtn').addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    moveDown();
+    drawBoard();
+    if (currentPiece) {
+        drawGhostPiece();
+        drawPiece(currentPiece);
+    }
+});
+
+document.getElementById('rotateBtn').addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    if (currentPiece) {
+        rotate(currentPiece);
+        drawBoard();
+        drawGhostPiece();
+        drawPiece(currentPiece);
+    }
+});
+
+document.getElementById('dropBtn').addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    hardDrop();
+});
+
+// Update pause overlay
+function updatePauseOverlay() {
+    const overlay = document.getElementById('pauseOverlay');
+    if (isPaused) {
+        overlay.style.display = 'flex';
+    } else {
+        overlay.style.display = 'none';
+    }
+}
+
+// Override togglePause to update overlay
+const originalTogglePause = togglePause;
+togglePause = function() {
+    if (gameOver || !gameLoop && !isPaused) return;
+
+    isPaused = !isPaused;
+    updatePauseOverlay();
+
+    if (!isPaused) {
+        lastTime = performance.now();
+        gameLoop = requestAnimationFrame(update);
+    }
+};
+
+// Swipe controls for mobile
+let touchStartX = 0;
+let touchStartY = 0;
+let touchStartTime = 0;
+
+canvas.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    touchStartTime = Date.now();
+    e.preventDefault();
+});
+
+canvas.addEventListener('touchend', (e) => {
+    if (!currentPiece || isPaused || gameOver) return;
+
+    const touchEndX = e.changedTouches[0].clientX;
+    const touchEndY = e.changedTouches[0].clientY;
+    const touchEndTime = Date.now();
+
+    const deltaX = touchEndX - touchStartX;
+    const deltaY = touchEndY - touchStartY;
+    const deltaTime = touchEndTime - touchStartTime;
+
+    const minSwipeDistance = 30;
+
+    if (deltaTime < 200 && Math.abs(deltaX) < 10 && Math.abs(deltaY) < 10) {
+        // Tap - rotate
+        rotate(currentPiece);
+    } else if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > minSwipeDistance) {
+        // Horizontal swipe
+        if (deltaX > 0) {
+            moveRight();
+        } else {
+            moveLeft();
+        }
+    } else if (deltaY > minSwipeDistance) {
+        // Swipe down - hard drop
+        hardDrop();
+    }
+
+    drawBoard();
+    if (currentPiece) {
+        drawGhostPiece();
+        drawPiece(currentPiece);
+    }
+    e.preventDefault();
+});
 
 initBoard();
 drawBoard();

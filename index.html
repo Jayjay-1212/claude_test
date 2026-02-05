@@ -23,21 +23,43 @@
                 <span id="lines">0</span>
             </div>
         </div>
-        <canvas id="tetris" width="240" height="400"></canvas>
+        <div class="canvas-container">
+            <canvas id="tetris" width="240" height="400"></canvas>
+            <div id="pauseOverlay" class="pause-overlay" style="display: none;">일시정지</div>
+        </div>
         <div class="next-piece">
             <h3>다음 블록</h3>
             <canvas id="next" width="80" height="80"></canvas>
         </div>
-        <div class="controls">
-            <h3>조작법</h3>
+        <div class="controls desktop-controls">
+            <h3>조작법 (PC)</h3>
             <p>← → : 좌우 이동</p>
             <p>↓ : 빠르게 내리기</p>
             <p>↑ : 회전</p>
             <p>SPACE : 즉시 내리기</p>
             <p>P : 일시정지</p>
         </div>
-        <button id="startBtn">게임 시작</button>
-        <button id="resetBtn">다시 시작</button>
+        <div class="mobile-controls">
+            <h3>모바일 조작</h3>
+            <div class="touch-buttons">
+                <div class="touch-row">
+                    <button id="rotateBtn" class="touch-btn">🔄 회전</button>
+                </div>
+                <div class="touch-row">
+                    <button id="leftBtn" class="touch-btn">⬅️</button>
+                    <button id="dropBtn" class="touch-btn">⬇️ 드롭</button>
+                    <button id="rightBtn" class="touch-btn">➡️</button>
+                </div>
+                <div class="touch-row">
+                    <button id="downBtn" class="touch-btn wide-btn">⬇️ 내리기</button>
+                </div>
+            </div>
+        </div>
+        <div class="game-buttons">
+            <button id="startBtn">게임 시작</button>
+            <button id="resetBtn">다시 시작</button>
+            <button id="pauseBtn">일시정지</button>
+        </div>
     </div>
     <script src="tetris.js"></script>
 </body>
